@@ -12,9 +12,9 @@
     "main": {
       "type": "bled-countdown",
       "settings": {
-        "drop_title": "WLED BLED DROP DAY",
-        "drop_subtitle": "DECEMBER 01, 2026 // FROM BLEDFAKE WITH LOVE",
-        "target_date": "2026-12-05T18:00:00",
+        "drop_title": "WLED BLED PRE-DROP",
+        "drop_subtitle": "DECEMBER 09, 2026 // FROM BLEDFAKE WITH LOVE",
+        "target_date": "2026-12-09T18:00:00",
         "instagram_url": "https://www.instagram.com/wledbled_/"
       }
     }
