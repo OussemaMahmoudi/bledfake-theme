@@ -10,13 +10,8 @@
 {
   "sections": {
   "main": {
-  "type": "bled-countdown",
-  "settings": {
-  "drop_title": "WLED BLED PRE-DROP",
-  "drop_subtitle": "DECEMBER 09, 2026 // FROM BLEDFAKE WITH LOVE",
-  "target_date": "2026-12-09T18:00:00+01:00",
-  "instagram_url": "https://www.instagram.com/wledbled_/"
-  }
+  "type": "bled-collection",
+"settings": {}
   }
   },
   "order": ["main"]
