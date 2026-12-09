@@ -20,6 +20,26 @@
       assign bf_title = bf_title | append: ' (Page ' | append: current_page | append: ')'
     endif
     assign bf_desc = page_description | default: bf_brand_desc
+    if template.name == 'product'
+      if page_title == product.title
+        if product.title contains 'WLED BLED'
+          assign bf_title = product.title | append: ' | Tunisian Streetwear'
+        else
+          assign bf_title = product.title | append: ' | WLED BLED Tunisian Streetwear'
+        endif
+      endif
+      if product.description == blank
+        assign bf_price = product.price | money_without_currency | remove: ','
+        assign bf_desc = product.title | append: ' by WLED BLED (ولاد البلاد), independent Tunisian streetwear from Tunis. ' | append: bf_price | append: ' ' | append: cart.currency.iso_code | append: '.'
+        unless product.has_only_default_variant
+          assign bf_sizes = product.variants | map: 'title' | join: ', ' | upcase
+          assign bf_desc = bf_desc | append: ' Sizes: ' | append: bf_sizes | append: '.'
+        endunless
+      endif
+    elsif template.name == 'collection' and collection.handle == 'all'
+      assign bf_title = 'All Drops: Zip-ups, Tees and Accessories | WLED BLED'
+      assign bf_desc = 'Every WLED BLED drop in one place: zip-up hoodies, graphic tees, lighter cases and keychains from the independent Tunisian streetwear brand formerly known as BLED FAKE.'
+    endif
   endif
   if template.name == 'product' and product.featured_image
     assign bf_img = product.featured_image | image_url: width: 1200 | prepend: 'https:'
