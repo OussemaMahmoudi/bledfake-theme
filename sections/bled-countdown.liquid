@@ -133,7 +133,7 @@
     </div>
   </main>
 
-  <!-- Bottom Status Footer -->
+  {%- if template.name == 'password' -%}<details class="bf-admin-login" style="position:relative;z-index:10;width:100%;max-width:1400px;margin:0 0 .6rem;font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(241,238,230,.45);text-align:right"><summary style="cursor:pointer;list-style:none;display:inline-block">ADMIN LOGIN</summary>{%- form 'storefront_password', class: 'bf-admin-login__form' -%}<div style="display:inline-flex;gap:.4rem;margin-top:.5rem">{%- if form.errors -%}<span style="color:#ff5a3c;align-self:center">[ WRONG PASSWORD ]</span><script>document.currentScript.closest('details').open=true</script>{%- endif -%}<input type="password" name="password" placeholder="PASSWORD" autocomplete="current-password" required aria-label="Store password" style="background:transparent;border:1px solid rgba(241,238,230,.35);color:#f1eee6;padding:.45rem .6rem;font:inherit;letter-spacing:.15em;width:10rem"><button type="submit" style="background:#f1eee6;color:#0b0b0b;border:0;padding:.45rem .8rem;font:inherit;letter-spacing:.15em;cursor:pointer">ENTER</button></div>{%- endform -%}</details>{%- endif -%}<!-- Bottom Status Footer -->
   <footer class="bf-countdown-footer">
     <span>وِلاد البلاد ستوديو علامة تجارية مسجّلة</span>
     <span>TUNIS © {{ 'now' | date: '%Y' }} // ALL RIGHTS RESERVED</span>
