@@ -5,35 +5,69 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050505">
 
-  <title>
-    {%- if template == 'index' -%}
-      BLED FAKE — Tunisian Streetwear
-    {%- elsif page_title -%}
-      {{ page_title }} — BLED FAKE
-    {%- else -%}
-      BLED FAKE
-    {%- endif -%}
-  </title>
-
-  <meta name="description" content="{{ page_description | default: "BLED FAKE — Tunisian underground streetwear. We don't hate Tunisia. We hate the illusion." | escape }}">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="{{ page_title | default: 'BLED FAKE' }} — BLED FAKE">
-  <meta property="og:description" content="{{ page_description | default: 'Tunisian underground streetwear.' | escape }}">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="{{ canonical_url }}">
-  <meta property="og:site_name" content="BLED FAKE">
-  {%- if page_image -%}
-    <meta property="og:image" content="{{ page_image | image_url: width: 1200 }}">
-  {%- endif -%}
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ page_title | default: 'BLED FAKE' }}">
-  <meta name="twitter:description" content="{{ page_description | default: 'Tunisian underground streetwear.' | escape }}">
-
-  <!-- Canonical -->
-  <link rel="canonical" href="{{ canonical_url }}">
+  {%- liquid
+  assign bf_brand_desc = 'WLED BLED (ولاد البلاد) is an independent Tunisian streetwear and culture brand from Tunis, formerly BLED FAKE. Limited drops of zip-up hoodies, tees and accessories.'
+  if template.name == 'index' or template.name == 'password'
+    assign bf_title = 'WLED BLED | Tunisian Streetwear from Tunis, ex BLED FAKE'
+    assign bf_desc = bf_brand_desc
+  else
+    if page_title contains 'WLED BLED'
+      assign bf_title = page_title
+    else
+      assign bf_title = page_title | append: ' | WLED BLED'
+    endif
+    if current_page != 1
+      assign bf_title = bf_title | append: ' (Page ' | append: current_page | append: ')'
+    endif
+    assign bf_desc = page_description | default: bf_brand_desc
+  endif
+  if template.name == 'product' and product.featured_image
+    assign bf_img = product.featured_image | image_url: width: 1200 | prepend: 'https:'
+  elsif template.name == 'collection' and collection.image
+    assign bf_img = collection.image | image_url: width: 1200 | prepend: 'https:'
+  else
+    assign bf_img = 'landing-hero.jpg' | asset_img_url: '1200x630', crop: 'center' | prepend: 'https:'
+  endif
+  assign bf_logo = 'MainLog.png' | asset_img_url: '512x512' | prepend: 'https:'
+-%}
+<title>{{ bf_title | escape }}</title>
+<meta name="description" content="{{ bf_desc | strip_html | strip_newlines | escape }}">
+<link rel="canonical" href="{{ canonical_url }}">
+{%- if template.name == 'cart' or template.name == 'search' or template.name == 'customers/login' or template.suffix == 'checkout' %}
+<meta name="robots" content="noindex, follow">
+{%- endif %}
+<link rel="icon" type="image/png" sizes="32x32" href="{{ 'MainLog.png' | asset_img_url: '32x32' }}">
+<link rel="icon" type="image/png" sizes="192x192" href="{{ 'MainLog.png' | asset_img_url: '192x192' }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ 'MainLog.png' | asset_img_url: '180x180' }}">
+<meta name="application-name" content="WLED BLED">
+<meta name="apple-mobile-web-app-title" content="WLED BLED">
+<meta property="og:site_name" content="WLED BLED">
+<meta property="og:title" content="{{ bf_title | escape }}">
+<meta property="og:description" content="{{ bf_desc | strip_html | strip_newlines | escape }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:locale" content="en_US">
+{%- if template.name == 'product' %}
+<meta property="og:type" content="product">
+<meta property="product:price:amount" content="{{ product.price | money_without_currency | remove: ',' }}">
+<meta property="product:price:currency" content="{{ cart.currency.iso_code }}">
+<meta property="product:brand" content="WLED BLED">
+<meta property="product:availability" content="{% if product.available %}in stock{% else %}out of stock{% endif %}">
+{%- else %}
+<meta property="og:type" content="website">
+{%- endif %}
+<meta property="og:image" content="{{ bf_img }}">
+<meta property="og:image:secure_url" content="{{ bf_img }}">
+<meta property="og:image:alt" content="{{ bf_title | escape }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ bf_title | escape }}">
+<meta name="twitter:description" content="{{ bf_desc | strip_html | strip_newlines | escape }}">
+<meta name="twitter:image" content="{{ bf_img }}">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","OnlineStore"],"@id":"{{ shop.url }}/#organization","name":"WLED BLED","alternateName":["ولاد البلاد","WLEDBLED","BLED FAKE"],"url":"{{ shop.url }}","logo":"{{ bf_logo }}","description":{{ bf_brand_desc | json }},"foundingLocation":{"@type":"Place","name":"Tunis, Tunisia"},"address":{"@type":"PostalAddress","addressLocality":"Tunis","addressCountry":"TN"},"sameAs":["https://www.instagram.com/wledbled_/"]},{"@type":"WebSite","@id":"{{ shop.url }}/#website","url":"{{ shop.url }}","name":"WLED BLED","alternateName":["ولاد البلاد","WLEDBLED"],"inLanguage":"en","publisher":{"@id":"{{ shop.url }}/#organization"}}]}</script>
+{%- if template.name == 'product' %}
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Product","@id":"{{ canonical_url }}#product","name":{{ product.title | json }},"url":"{{ canonical_url }}","description":{{ product.description | strip_html | strip_newlines | truncate: 500 | default: bf_desc | json }},"image":[{% for img in product.images limit: 6 %}{{ img | image_url: width: 1200 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}{% endfor %}],"brand":{"@type":"Brand","name":"WLED BLED"},"category":{{ product.type | default: 'Clothing' | json }},"offers":[{% for v in product.variants %}{"@type":"Offer","name":{{ v.title | json }},"sku":{{ v.sku | json }},"price":"{{ v.price | money_without_currency | remove: ',' }}","priceCurrency":"{{ cart.currency.iso_code }}","availability":"https://schema.org/{% if v.available %}InStock{% else %}OutOfStock{% endif %}","itemCondition":"https://schema.org/NewCondition","url":"{{ shop.url }}{{ v.url }}","seller":{"@id":"{{ shop.url }}/#organization"}}{% unless forloop.last %},{% endunless %}{% endfor %}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"{{ shop.url }}"},{"@type":"ListItem","position":2,"name":"All drops","item":"{{ shop.url }}/collections/all"},{"@type":"ListItem","position":3,"name":{{ product.title | json }},"item":"{{ canonical_url }}"}]}]}</script>
+{%- elsif template.name == 'collection' %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"{{ shop.url }}"},{"@type":"ListItem","position":2,"name":{{ collection.title | default: 'All drops' | json }},"item":"{{ canonical_url }}"}]}</script>
+{%- endif %}
 
   <!-- Google Fonts: Bebas Neue (display) + Space Grotesk (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
