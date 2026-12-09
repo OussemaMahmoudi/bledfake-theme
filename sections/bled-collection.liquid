@@ -33,7 +33,7 @@
       <a href="/" class="bf-header__mid-logo" aria-label="BLED FAKE">
         <img
           src="{{ 'MidLog.png' | asset_url }}"
-          alt="BLED FAKE"
+          alt="WLED BLED"
           class="bf-logo-mid-img"
           loading="eager"
           width="220"
@@ -92,7 +92,7 @@
 
           {% assign is_coming_soon = false %}
 
-          <article class="bf-product-card{% if is_coming_soon %} bf-product-card--coming-soon{% endif %}" role="listitem" itemscope itemtype="https://schema.org/Product">
+          <article class="bf-product-card{% if is_coming_soon %} bf-product-card--coming-soon{% endif %}" role="listitem">
             <a href="{% if is_coming_soon %}#{% else %}{{ prod.url }}{% endif %}" class="bf-product-card__link{% if is_coming_soon %} bf-product-card__link--locked{% endif %}" aria-label="{{ prod.title | escape }}{% if is_coming_soon %} — Coming Soon{% endif %}" {% if is_coming_soon %}aria-disabled="true" tabindex="-1"{% endif %}>
 
               <!-- Floating Garment Image Stage -->
@@ -170,7 +170,7 @@
                   {{ prod.title | upcase }}
                 </h2>
 
-                <div class="bf-product-card__price-row" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                <div class="bf-product-card__price-row" itemprop="offers">
                   <span class="bf-product-card__price" itemprop="price" content="{{ current_v.price | divided_by: 100.0 }}">
                     {{ current_v.price | money_with_currency }}
                   </span>
