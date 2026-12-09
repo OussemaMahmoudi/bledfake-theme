@@ -5,11 +5,11 @@
 {% endcomment %}
 
 {% if collection %}
-  {% assign product_list = collection.products | sort: 'created_at' | reverse %}
+  {% assign bf_all = collection.products | sort: 'created_at' | reverse %}{% assign bf_order = 'bledfake-black-tee,bledfake-white-tee,bled-horra-tee,comeback-tomorrow,taleb-yawmi-pink,taleb-yawmi-purple,taleb-yawmi-bmue,wledbled-burgundy-zipup,wled-bled-navy-blue-zipup,cache-briquet-wled-bled-noir,cache-briquet-wled-bled-bleu,cache-briquet-wled-bled-rouge,porte-cles-bledboy-noir' | split: ',' %}{% assign product_list = bf_all | where: 'handle', 'bf-none' %}{% for h in bf_order %}{% assign bf_m = bf_all | where: 'handle', h %}{% assign product_list = product_list | concat: bf_m %}{% endfor %}{% for p in bf_all %}{% unless bf_order contains p.handle %}{% assign bf_m = bf_all | where: 'handle', p.handle %}{% assign product_list = product_list | concat: bf_m %}{% endunless %}{% endfor %}
 {% elsif product %}
-  {% assign product_list = collections.all.products | sort: 'created_at' | reverse %}
+  {% assign bf_all = collections.all.products | sort: 'created_at' | reverse %}{% assign bf_order = 'bledfake-black-tee,bledfake-white-tee,bled-horra-tee,comeback-tomorrow,taleb-yawmi-pink,taleb-yawmi-purple,taleb-yawmi-bmue,wledbled-burgundy-zipup,wled-bled-navy-blue-zipup,cache-briquet-wled-bled-noir,cache-briquet-wled-bled-bleu,cache-briquet-wled-bled-rouge,porte-cles-bledboy-noir' | split: ',' %}{% assign product_list = bf_all | where: 'handle', 'bf-none' %}{% for h in bf_order %}{% assign bf_m = bf_all | where: 'handle', h %}{% assign product_list = product_list | concat: bf_m %}{% endfor %}{% for p in bf_all %}{% unless bf_order contains p.handle %}{% assign bf_m = bf_all | where: 'handle', p.handle %}{% assign product_list = product_list | concat: bf_m %}{% endunless %}{% endfor %}
 {% else %}
-  {% assign product_list = collections.all.products | sort: 'created_at' | reverse %}
+  {% assign bf_all = collections.all.products | sort: 'created_at' | reverse %}{% assign bf_order = 'bledfake-black-tee,bledfake-white-tee,bled-horra-tee,comeback-tomorrow,taleb-yawmi-pink,taleb-yawmi-purple,taleb-yawmi-bmue,wledbled-burgundy-zipup,wled-bled-navy-blue-zipup,cache-briquet-wled-bled-noir,cache-briquet-wled-bled-bleu,cache-briquet-wled-bled-rouge,porte-cles-bledboy-noir' | split: ',' %}{% assign product_list = bf_all | where: 'handle', 'bf-none' %}{% for h in bf_order %}{% assign bf_m = bf_all | where: 'handle', h %}{% assign product_list = product_list | concat: bf_m %}{% endfor %}{% for p in bf_all %}{% unless bf_order contains p.handle %}{% assign bf_m = bf_all | where: 'handle', p.handle %}{% assign product_list = product_list | concat: bf_m %}{% endunless %}{% endfor %}
 {% endif %}
 
 {% assign product_count = product_list.size %}
