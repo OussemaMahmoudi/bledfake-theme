@@ -17,7 +17,7 @@
       >
     {%- else -%}
       <img
-        src="{{ 'landing-hero.jpg' | asset_url }}"
+        src="{{ 'landing-hero.jpg' | asset_img_url: '1600x' }}" srcset="{{ 'landing-hero.jpg' | asset_img_url: '800x' }} 800w, {{ 'landing-hero.jpg' | asset_img_url: '1600x' }} 1600w" sizes="100vw" fetchpriority="high"
         alt="BLED FAKE Background"
         class="bf-countdown-bg-img"
         loading="eager"
