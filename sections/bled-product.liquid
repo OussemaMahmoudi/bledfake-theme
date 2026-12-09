@@ -133,6 +133,7 @@
         <h1 class="bf-product-title" id="product-name" itemprop="name">
           {{ current_product.title | upcase }}
         </h1>
+{% if current_product.handle contains 'zipup' %}<span class="bf-preorder-tag" style="display:inline-block;margin-top:.5rem;font-family:var(--font-body);font-size:.75rem;letter-spacing:.15em;color:#050505;background:#F1EEE6;padding:.2rem .5rem;border-radius:2px">PRE-ORDER NOW</span>{% endif %}
 
         <div class="bf-product-price-row" itemprop="offers">
           <span class="bf-product-price-val" id="product-price" itemprop="price" content="{{ current_variant.price | divided_by: 100.0 }}">
