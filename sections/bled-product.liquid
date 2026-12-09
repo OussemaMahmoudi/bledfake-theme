@@ -228,20 +228,7 @@
           </form>
 
         <!-- Product Specs & Guarantees -->
-        <div class="bf-pdp-specs">
-          <div class="bf-pdp-spec-item">
-            <span class="bf-pdp-spec-label">FABRICATION</span>
-            <span class="bf-pdp-spec-val">100% HEAVYWEIGHT ORGANIC COTTON / TUNIS</span>
-          </div>
-          <div class="bf-pdp-spec-item">
-            <span class="bf-pdp-spec-label">SHIPPING</span>
-            <span class="bf-pdp-spec-val">2–4 DAYS DOMESTIC · CASH ON DELIVERY</span>
-          </div>
-          <div class="bf-pdp-spec-item">
-            <span class="bf-pdp-spec-label">AUTHENTICITY</span>
-            <span class="bf-pdp-spec-val">LIMITED DROP ARCHIVE PIECE</span>
-          </div>
-        </div>
+        <div class="bf-pdp-specs">{%- assign bf_h = current_product.handle -%}{%- assign bf_sz = '' -%}{%- for v in current_product.variants -%}{%- unless v.title == 'Default Title' -%}{%- assign bf_sz = bf_sz | append: v.title | upcase | append: ' · ' -%}{%- endunless -%}{%- endfor -%}{%- assign bf_col = current_product.title | split: '-' | last | strip | upcase -%}{%- if bf_h contains 'cache-briquet' -%}{%- assign bf_piece = 'LIGHTER CASE / ' | append: bf_col -%}{%- elsif bf_h contains 'porte-cles' -%}{%- assign bf_piece = 'BLEDBOY KEYCHAIN / ' | append: bf_col -%}{%- elsif bf_h contains 'zipup' -%}{%- assign bf_piece = 'ZIP-UP HOODIE' -%}{%- else -%}{%- assign bf_piece = 'T-SHIRT' -%}{%- endif -%}<div class="bf-pdp-spec-item"><span class="bf-pdp-spec-label">PIECE</span><span class="bf-pdp-spec-val">{{ bf_piece }}</span></div>{%- if bf_h contains 'cache-briquet' -%}<div class="bf-pdp-spec-item"><span class="bf-pdp-spec-label">INCLUDED</span><span class="bf-pdp-spec-val">BIC MINI LIGHTER</span></div>{%- elsif bf_sz != '' -%}<div class="bf-pdp-spec-item"><span class="bf-pdp-spec-label">SIZES</span><span class="bf-pdp-spec-val">{{ bf_sz | remove_last: ' · ' }}</span></div>{%- endif -%}<div class="bf-pdp-spec-item"><span class="bf-pdp-spec-label">SHIPPING</span><span class="bf-pdp-spec-val">TUNISIA · 8 TND · CASH ON DELIVERY</span></div></div>
 
       </div>
     </div>
@@ -250,7 +237,7 @@
   <!-- ─── BOTTOM TICKER ──────────────────────────── -->
   <footer class="bf-gallery-status-bar" aria-hidden="true">
     <span>TUNISIAN UNDERGROUND STREET CULTURE</span>
-    <span>BLEDFAKE 2026</span>
+    <span>WLED BLED 2026</span>
   </footer>
 
 </section>
