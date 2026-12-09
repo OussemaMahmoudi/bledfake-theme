@@ -33,7 +33,7 @@
       <a href="/" class="bf-header__mid-logo" aria-label="BLED FAKE">
         <img
           src="{{ 'MidLog.png' | asset_url }}"
-          alt="BLED FAKE"
+          alt="WLED BLED"
           class="bf-logo-mid-img"
           loading="eager"
           width="220"
@@ -128,13 +128,13 @@
       </div>
 
       <!-- Right: Detailed Product Info Card -->
-      <div class="bf-product-info-card" itemscope itemtype="https://schema.org/Product">
+      <div class="bf-product-info-card">
 
         <h1 class="bf-product-title" id="product-name" itemprop="name">
           {{ current_product.title | upcase }}
         </h1>
 
-        <div class="bf-product-price-row" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+        <div class="bf-product-price-row" itemprop="offers">
           <span class="bf-product-price-val" id="product-price" itemprop="price" content="{{ current_variant.price | divided_by: 100.0 }}">
             {{ current_variant.price | money_with_currency }}
           </span>
