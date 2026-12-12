@@ -94,7 +94,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
 
-  <!-- BLED FAKE Stylesheet -->
+  <!-- WLED BLED Stylesheet -->
   {{ 'bled.css' | asset_url | stylesheet_tag }}
 
   {{ content_for_header }}
@@ -115,6 +115,9 @@
 
   <!-- Global: Cart drawer (rendered on every page) -->
   {% section 'bled-cart' %}
+
+  <!-- Global: drop sticker (first page of a visit) -->
+  {% section 'bled-drop-sticker' %}
 
   <!-- Main page content -->
   <main id="main-content" tabindex="-1">
@@ -138,7 +141,7 @@
     };
   </script>
 
-  <!-- BLED FAKE JavaScript -->
+  <!-- WLED BLED JavaScript -->
   {{ 'bled.js' | asset_url | script_tag }}
 
 </body>
