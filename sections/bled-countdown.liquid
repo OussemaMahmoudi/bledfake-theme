@@ -1,17 +1,17 @@
 {% comment %}
-  BLED FAKE — Countdown Landing Page (bled-countdown.liquid)
+  WLED BLED — Countdown Landing Page (bled-countdown.liquid)
   Cinematic Brutalist Pre-launch Countdown Page with Hero Image Background.
   Target: December 1, 2026 — WLED BLED DROP DAY
 {% endcomment %}
 
-<section class="bf-countdown-page" id="bf-countdown" aria-label="BLED FAKE — WLED BLED DROP DAY">
+<section class="bf-countdown-page" id="bf-countdown" aria-label="WLED BLED DROP DAY">
 
   <!-- Background Image Wrap -->
   <div class="bf-countdown-bg-wrap" aria-hidden="true">
     {%- if section.settings.background_image != blank -%}
       <img
         src="{{ section.settings.background_image | image_url: width: 2000 }}"
-        alt="BLED FAKE Background"
+        alt="WLED BLED Background"
         class="bf-countdown-bg-img"
         loading="eager"
       >
@@ -31,7 +31,7 @@
 
   <!-- Top Brand Header — logo centered on top -->
   <header class="bf-countdown-header bf-countdown-header--centered" role="banner">
-    <img src="{{ 'MainLog.png' | asset_url }}" alt="BLED FAKE" class="bf-countdown-logo-img" width="52" height="58">
+    <img src="{{ 'MainLog.png' | asset_url }}" alt="WLED BLED" class="bf-countdown-logo-img" width="52" height="58">
   </header>
 
   <!-- Center Content: Countdown & Headline -->
