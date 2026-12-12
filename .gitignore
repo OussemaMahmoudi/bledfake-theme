@@ -5,3 +5,6 @@ Thumbs.db
 .env
 .shopify/
 node_modules/
+
+# store data backups
+_store-backup/

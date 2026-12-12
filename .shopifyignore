@@ -1,0 +1,9 @@
+reward-service/
+docs/
+img/
+preview.html
+*.md
+assets/IMG_3979_002.mp4
+
+# store data backups (never upload, never commit)
+_store-backup/
