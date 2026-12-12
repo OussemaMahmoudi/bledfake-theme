@@ -13,11 +13,11 @@
   assign p2 = s.product_2 | default: all_products['wledbled-burgundy-zipup']
 -%}
 {%- if show -%}
-<div class="wb-stk" id="wb-stk" role="dialog" aria-modal="true" aria-labelledby="wb-stk-title" data-key="{{ s.headline | append: s.stamp | handle }}" hidden>
+<div class="wb-stk" id="wb-stk" role="dialog" aria-modal="true" aria-labelledby="wb-stk-title" data-key="{{ s.tag | append: s.headline | append: s.stamp | handle }}" hidden>
   <div class="wb-stk__dim" data-stk-close></div>
 
   <div class="wb-stk__wrap">
-    <span class="wb-stk__tape" aria-hidden="true"></span>
+    <span class="wb-stk__tape"><img src="{{ 'from-bledfake-with-love.png' | asset_img_url: '600x' }}" alt="From BLEDFAKE with love" width="300" height="21"></span>
     <img class="wb-stk__boy" src="{{ 'MainLog.png' | asset_img_url: '240x' }}" alt="" width="120" height="133" aria-hidden="true">
 
     <div class="wb-stk__cut">
@@ -50,9 +50,6 @@
         </div>
 
         <div class="wb-stk__foot">
-          <a class="wb-stk__cta" href="{{ s.cta_link | default: '/collections/wledbled' }}" data-stk-go>
-            <span>{{ s.cta_label }}</span><span aria-hidden="true">→</span>
-          </a>
           {%- if p1 != blank -%}<span class="wb-stk__price">{{ p1.price | money_with_currency }}</span>{%- endif -%}
         </div>
 
@@ -90,13 +87,12 @@
   .wb-stk__piece:hover .wb-stk__img{transform:translateY(-6px) rotate(-2deg)}
   .wb-stk__label{position:absolute;left:10px;top:12px;font-family:var(--font-display);font-size:.95rem;letter-spacing:.14em;background:var(--k);color:var(--w);padding:3px 8px 1px}
   .wb-stk__stamp{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%) rotate(-5deg);white-space:nowrap;font-family:var(--font-display);font-size:clamp(1.35rem,5.6vw,1.9rem);letter-spacing:.06em;line-height:1;background:var(--y);color:var(--k);padding:9px 16px 6px;border:3px solid var(--k);box-shadow:4px 4px 0 var(--k);pointer-events:none}
-  .wb-stk__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
-  .wb-stk__cta{display:inline-flex;gap:14px;align-items:center;font-family:var(--font-display);font-size:1.45rem;letter-spacing:.08em;line-height:1;background:var(--y);color:var(--k);text-decoration:none;padding:13px 20px 10px;clip-path:polygon(0 0,100% 6%,97% 100%,2% 94%);transition:transform .15s}
-  .wb-stk__cta:hover{transform:translate(-2px,-2px) rotate(-1deg)}
-  .wb-stk__price{font-family:var(--font-display);font-size:1.25rem;letter-spacing:.06em;color:var(--w)}
+  .wb-stk__foot{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}
+  .wb-stk__price{font-family:var(--font-display);font-size:1.5rem;letter-spacing:.08em;color:var(--w)}
   .wb-stk__skip{display:block;margin:14px auto 0;background:none;border:0;color:rgba(241,238,230,.75);font-family:var(--font-body);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;padding:6px 8px;border-bottom:2px dashed rgba(241,238,230,.4)}
   .wb-stk__skip:hover,.wb-stk__skip:focus-visible{color:var(--y);border-color:var(--y)}
-  .wb-stk__tape{position:absolute;z-index:3;left:50%;top:-14px;width:120px;height:32px;transform:translateX(-50%) rotate(4deg);background:rgba(232,222,196,.82);clip-path:polygon(3% 0,97% 6%,100% 40%,96% 100%,4% 94%,0 55%);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+  .wb-stk__tape{position:absolute;z-index:3;left:50%;top:-17px;width:min(300px,66%);height:36px;display:grid;place-items:center;padding:0 22px;transform:translateX(-50%) rotate(3deg);background:rgba(232,222,196,.82);clip-path:polygon(3% 0,97% 6%,100% 40%,96% 100%,4% 94%,0 55%);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+  .wb-stk__tape img{display:block;width:100%;height:auto;filter:brightness(0);opacity:.88}
   .wb-stk__boy{position:absolute;z-index:3;left:-26px;bottom:-30px;width:86px;height:auto;transform:rotate(-14deg);filter:drop-shadow(3px 3px 0 #000) drop-shadow(-1px -1px 0 #000)}
   .wb-stk__peel{position:absolute;z-index:4;right:-12px;top:-12px;width:52px;height:52px;border:0;padding:0;cursor:pointer;background:var(--y);color:var(--k);font:700 1.3rem/1 var(--font-body);clip-path:polygon(0 0,100% 0,100% 100%);display:grid;place-items:start end;padding:7px 9px 0 0;box-shadow:-4px 4px 0 rgba(0,0,0,.4);transition:transform .2s}
   .wb-stk__peel::before{content:"";position:absolute;inset:0;background:linear-gradient(225deg,transparent 50%,rgba(0,0,0,.18) 50%)}
@@ -107,7 +103,7 @@
   @keyframes wbPeel{0%{transform:rotate(-3deg)}30%{transform:rotate(2deg) translate(6px,-10px) skewY(-3deg)}100%{opacity:0;transform:rotate(26deg) translate(60%,-120%) scale(.75)}}
   @keyframes wbFade{from{opacity:0}to{opacity:1}}
   @keyframes wbSpin{to{transform:rotate(372deg)}}
-  @media (max-width:600px){.wb-stk__face{padding:20px 16px 14px}.wb-stk__stage{min-height:0}.wb-stk__cta{font-size:1.2rem;padding:12px 14px 9px}.wb-stk__boy{width:64px;left:-14px;bottom:-22px}.wb-stk__ar{height:24px}.wb-stk__star{width:40px;height:40px}}
+  @media (max-width:600px){.wb-stk__face{padding:20px 16px 14px}.wb-stk__stage{min-height:0}.wb-stk__boy{width:64px;left:-14px;bottom:-22px}.wb-stk__ar{height:24px}.wb-stk__star{width:40px;height:40px}}
   @media (prefers-reduced-motion:reduce){.wb-stk__wrap,.wb-stk__dim,.wb-stk__star,.wb-stk.is-peeling .wb-stk__wrap{animation:none}.wb-stk.is-peeling{opacity:0;transition:opacity .2s}}
 </style>
 
@@ -158,11 +154,9 @@
     { "type": "checkbox", "id": "enabled", "label": "Show the sticker", "default": true },
     { "type": "product", "id": "product_1", "label": "First piece (navy)" },
     { "type": "product", "id": "product_2", "label": "Second piece (burgundy)" },
-    { "type": "text", "id": "tag", "label": "Tag", "default": "PRE-DROP" },
+    { "type": "text", "id": "tag", "label": "Tag", "default": "WINTER DROP" },
     { "type": "text", "id": "headline", "label": "Headline", "default": "2 ZIP-UPS" },
-    { "type": "text", "id": "stamp", "label": "Stamp", "default": "DROPPING IN A FEW DAYS", "info": "Change this text and the sticker shows again for everyone, even if they peeled it off." },
-    { "type": "text", "id": "cta_label", "label": "Button", "default": "PRE-ORDER NOW" },
-    { "type": "url", "id": "cta_link", "label": "Button link", "info": "Empty: the WLEDBLED collection." },
+    { "type": "text", "id": "stamp", "label": "Stamp", "default": "DROPPING IN A FEW DAYS", "info": "Change the tag, headline or this text and the sticker shows again for everyone, even if they peeled it off." },
     { "type": "text", "id": "close_label", "label": "Close button", "default": "PEEL IT OFF, KEEP BROWSING" },
     { "type": "range", "id": "delay", "label": "Delay before it appears", "min": 0, "max": 3000, "step": 100, "unit": "ms", "default": 700 }
   ]
