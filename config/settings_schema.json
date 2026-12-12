@@ -4,6 +4,23 @@
     "settings": [
       {
         "type": "header",
+        "content": "Winter drop"
+      },
+      {
+        "type": "checkbox",
+        "id": "zipups_soon",
+        "label": "Zip-ups: show the label below and block buying",
+        "default": true,
+        "info": "Untick on drop day: the zip-ups become buyable again with no code change."
+      },
+      {
+        "type": "text",
+        "id": "soon_label",
+        "label": "Label",
+        "default": "IN A FEW DAYS"
+      },
+      {
+        "type": "header",
         "content": "Brand Colors"
       },
       {

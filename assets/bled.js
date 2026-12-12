@@ -357,8 +357,10 @@ function initVariantSelection() {
     }
 
     // Update availability for both buttons
-    const isAvail = pill.dataset.available !== 'false';
     const atcBtn  = $('#add-to-cart-btn');
+    const soon    = atcBtn && atcBtn.dataset.soon;
+    const isAvail = !soon && pill.dataset.available !== 'false';
+    const offText = soon || 'SOLD OUT';
     const atcText = $('#btn-text');
     const buyBtn  = $('#buy-now-btn');
     const buyText = $('#buy-now-text');
@@ -367,12 +369,12 @@ function initVariantSelection() {
       atcBtn.disabled = !isAvail;
       atcBtn.setAttribute('aria-disabled', String(!isAvail));
     }
-    if (atcText) atcText.textContent = isAvail ? 'ADD TO CART' : 'SOLD OUT';
+    if (atcText) atcText.textContent = isAvail ? 'ADD TO CART' : offText;
     if (buyBtn) {
       buyBtn.disabled = !isAvail;
       buyBtn.setAttribute('aria-disabled', String(!isAvail));
     }
-    if (buyText) buyText.textContent = isAvail ? 'BUY IT NOW' : 'SOLD OUT';
+    if (buyText) buyText.textContent = isAvail ? 'BUY IT NOW' : offText;
   });
 }
 

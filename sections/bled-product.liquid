@@ -133,7 +133,8 @@
         <h1 class="bf-product-title" id="product-name" itemprop="name">
           {{ current_product.title | upcase }}
         </h1>
-{% if current_product.handle contains 'zipup' %}<span class="bf-preorder-tag" style="display:inline-block;align-self:flex-start;width:fit-content;margin-top:.5rem;font-family:var(--font-body);font-size:.75rem;letter-spacing:.15em;color:#050505;background:#F1EEE6;padding:.2rem .5rem;border-radius:2px">PRE-ORDER NOW</span>{% endif %}
+{%- assign bf_soon = false -%}{%- if settings.zipups_soon and current_product.handle contains 'zipup' -%}{%- assign bf_soon = true -%}{%- assign bf_soon_label = settings.soon_label | default: 'IN A FEW DAYS' -%}{%- endif -%}
+{% if bf_soon %}<span class="bf-badge bf-badge--soon bf-badge--soon-lg">{{ bf_soon_label }}</span>{% endif %}
 
         <div class="bf-product-price-row" itemprop="offers">
           <span class="bf-product-price-val" id="product-price" itemprop="price" content="{{ current_variant.price | divided_by: 100.0 }}">
@@ -208,10 +209,10 @@
                 type="submit"
                 class="bf-cart-submit-btn"
                 id="add-to-cart-btn"
-                {% unless current_variant.available %}disabled aria-disabled="true"{% endunless %}
+                {% if bf_soon %}data-soon="{{ bf_soon_label | escape }}" disabled aria-disabled="true"{% else %}{% unless current_variant.available %}disabled aria-disabled="true"{% endunless %}{% endif %}
               >
                 <span id="btn-text">
-                  {% if current_variant.available %}ADD TO CART{% else %}SOLD OUT{% endif %}
+                  {% if bf_soon %}{{ bf_soon_label }}{% elsif current_variant.available %}ADD TO CART{% else %}SOLD OUT{% endif %}
                 </span>
                 <span aria-hidden="true">➔</span>
               </button>
@@ -220,9 +221,9 @@
                 type="button"
                 class="bf-buy-now-btn"
                 id="buy-now-btn"
-                {% unless current_variant.available %}disabled aria-disabled="true"{% endunless %}
+                {% if bf_soon %}disabled aria-disabled="true"{% else %}{% unless current_variant.available %}disabled aria-disabled="true"{% endunless %}{% endif %}
               >
-                <span id="buy-now-text">BUY IT NOW</span>
+                <span id="buy-now-text">{% if bf_soon %}{{ bf_soon_label }}{% else %}BUY IT NOW{% endif %}</span>
               </button>
             </div>
           </form>
