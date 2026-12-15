@@ -186,6 +186,8 @@
                   <meta itemprop="priceCurrency" content="{{ shop.currency }}">
                 </div>
 
+                {%- render 'bled-drop-timer', handle: prod.handle, size: 'card' -%}
+
                 <!-- CTA Action Button -->
                 <div class="bf-product-card__cta">
                   {% if is_coming_soon %}

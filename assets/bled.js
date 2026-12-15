@@ -660,3 +660,23 @@ window.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+
+/* Drop countdown beside each zip-up */
+(function () {
+  var timers = [].slice.call(document.querySelectorAll('[data-drop-timer]'));
+  if (!timers.length) return;
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function tick() {
+    var now = Date.now(), running = false;
+    timers.forEach(function (el) {
+      var left = Math.ceil((Date.parse(el.getAttribute('data-drop-timer')) - now) / 1000);
+      if (!(left > 0)) { el.hidden = true; return; }
+      running = true;
+      var v = { d: Math.floor(left / 86400), h: Math.floor(left / 3600) % 24, m: Math.floor(left / 60) % 60, s: left % 60 };
+      el.querySelectorAll('[data-t]').forEach(function (n) { n.textContent = pad(v[n.getAttribute('data-t')]); });
+      el.hidden = false;
+    });
+    if (running) setTimeout(tick, 1000 - (Date.now() % 1000));
+  }
+  tick();
+})();

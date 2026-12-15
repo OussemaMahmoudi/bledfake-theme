@@ -20,6 +20,19 @@
         "default": "IN A FEW DAYS"
       },
       {
+        "type": "text",
+        "id": "drop_date",
+        "label": "Zip-ups countdown: date and time",
+        "default": "2026-12-17T18:00:00+01:00",
+        "info": "Format: 2026-12-17T18:00:00+01:00 (+01:00 is Tunis time). Leave empty to hide the countdown. It disappears by itself when it reaches zero."
+      },
+      {
+        "type": "text",
+        "id": "drop_date_label",
+        "label": "Zip-ups countdown: text above",
+        "default": "DROPS 17 DEC · 6PM"
+      },
+      {
         "type": "header",
         "content": "Brand Colors"
       },

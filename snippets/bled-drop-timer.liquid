@@ -1,0 +1,16 @@
+{%- comment -%}
+  Countdown to the drop, shown beside each zip-up.
+  Params: handle (product handle), size ('card' or 'lg')
+  Date and text: Theme settings > Winter drop.
+{%- endcomment -%}
+{%- if settings.drop_date != blank and handle contains 'zipup' -%}
+<div class="bf-drop-timer bf-drop-timer--{{ size | default: 'card' }}" data-drop-timer="{{ settings.drop_date | strip | escape }}" hidden>
+  <span class="bf-drop-timer__label">{{ settings.drop_date_label | escape }}</span>
+  <div class="bf-drop-timer__row" aria-hidden="true">
+    <span class="bf-drop-timer__cell"><b data-t="d">00</b><i>DAYS</i></span>
+    <span class="bf-drop-timer__cell"><b data-t="h">00</b><i>HRS</i></span>
+    <span class="bf-drop-timer__cell"><b data-t="m">00</b><i>MIN</i></span>
+    <span class="bf-drop-timer__cell"><b data-t="s">00</b><i>SEC</i></span>
+  </div>
+</div>
+{%- endif -%}

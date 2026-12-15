@@ -135,6 +135,7 @@
         </h1>
 {%- assign bf_soon = false -%}{%- if settings.zipups_soon and current_product.handle contains 'zipup' -%}{%- assign bf_soon = true -%}{%- assign bf_soon_label = settings.soon_label | default: 'IN A FEW DAYS' -%}{%- endif -%}
 {% if bf_soon %}<span class="bf-badge bf-badge--soon bf-badge--soon-lg">{{ bf_soon_label }}</span>{% endif %}
+        {%- render 'bled-drop-timer', handle: current_product.handle, size: 'lg' -%}
 
         <div class="bf-product-price-row" itemprop="offers">
           <span class="bf-product-price-val" id="product-price" itemprop="price" content="{{ current_variant.price | divided_by: 100.0 }}">

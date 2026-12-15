@@ -3923,3 +3923,48 @@ textarea {
   font-size: 0.95rem;
   padding: 0.35rem 0.75rem 0.2rem;
 }
+
+/* Drop countdown beside each zip-up */
+.bf-drop-timer { width: 100%; margin: 0.7rem 0 0.8rem; }
+.bf-drop-timer[hidden] { display: none; }
+.bf-drop-timer__label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: #ffe600;
+}
+.bf-drop-timer__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.bf-drop-timer__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.4rem 0 0.35rem;
+  background: #ffe600;
+  color: #050505;
+}
+.bf-drop-timer__cell:first-child { clip-path: polygon(0 0, 100% 0, 100% 100%, 22% 100%, 0 80%); }
+.bf-drop-timer__cell:last-child { clip-path: polygon(0 0, 78% 0, 100% 20%, 100% 100%, 0 100%); }
+.bf-drop-timer__cell b {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.bf-drop-timer__cell i {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+}
+.bf-drop-timer--lg { max-width: 420px; margin: 0.4rem 0; }
+.bf-drop-timer--lg .bf-drop-timer__label { font-size: 1.3rem; margin-bottom: 0.5rem; }
+.bf-drop-timer--lg .bf-drop-timer__row { gap: 6px; }
+.bf-drop-timer--lg .bf-drop-timer__cell { padding: 0.65rem 0 0.5rem; }
+.bf-drop-timer--lg .bf-drop-timer__cell b { font-size: 2.4rem; }
+.bf-drop-timer--lg .bf-drop-timer__cell i { font-size: 0.68rem; }
