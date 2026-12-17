@@ -140,7 +140,6 @@
                   {%- assign bf_soon = false -%}
                   {%- if settings.zipups_soon and prod.handle contains 'zipup' -%}{%- assign bf_soon = true -%}{%- endif -%}
                   {% if bf_soon %}
-                    <span class="bf-badge bf-badge--soon">{{ settings.soon_label | default: 'IN A FEW DAYS' }}</span>
                   {% elsif is_coming_soon %}
                     <span class="bf-badge bf-badge--coming-soon">COMING SOON</span>
                   {% elsif prod.available %}

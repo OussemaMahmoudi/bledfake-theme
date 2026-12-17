@@ -9,15 +9,15 @@
       {
         "type": "checkbox",
         "id": "zipups_soon",
-        "label": "Zip-ups: show the label below and block buying",
+        "label": "Zip-ups: block buying and show the text below on the buttons",
         "default": true,
         "info": "Untick on drop day: the zip-ups become buyable again with no code change."
       },
       {
         "type": "text",
         "id": "soon_label",
-        "label": "Label",
-        "default": "IN A FEW DAYS"
+        "label": "Button text before the drop",
+        "default": "DROPS AT 6PM"
       },
       {
         "type": "text",
