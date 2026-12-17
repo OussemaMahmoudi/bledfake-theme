@@ -680,3 +680,32 @@ window.addEventListener('DOMContentLoaded', () => {
   }
   tick();
 })();
+
+/* Open the zip-up buy buttons by themselves when the drop time arrives */
+(function () {
+  var atc = document.querySelector('#add-to-cart-btn[data-drop-at]');
+  if (!atc) return;
+  var at = Date.parse(atc.getAttribute('data-drop-at'));
+  if (isNaN(at)) return;
+  function open() {
+    var pill = document.querySelector('.bf-size-pill.is-selected');
+    var ok = !pill || pill.dataset.available !== 'false';
+    var buy = document.getElementById('buy-now-btn');
+    var atcText = document.getElementById('btn-text');
+    var buyText = document.getElementById('buy-now-text');
+    atc.removeAttribute('data-soon');
+    [atc, buy].forEach(function (b) {
+      if (!b) return;
+      b.disabled = !ok;
+      b.setAttribute('aria-disabled', String(!ok));
+    });
+    if (atcText) atcText.textContent = ok ? 'ADD TO CART' : 'SOLD OUT';
+    if (buyText) buyText.textContent = ok ? 'BUY IT NOW' : 'SOLD OUT';
+  }
+  function check() {
+    var left = at - Date.now();
+    if (left <= 0) open();
+    else setTimeout(check, Math.min(left, 30000));
+  }
+  check();
+})();

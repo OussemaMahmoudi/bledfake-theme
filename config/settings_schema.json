@@ -11,7 +11,7 @@
         "id": "zipups_soon",
         "label": "Zip-ups: block buying and show the text below on the buttons",
         "default": true,
-        "info": "Untick on drop day: the zip-ups become buyable again with no code change."
+        "info": "Opens by itself at the countdown date and time below. Untick to open earlier."
       },
       {
         "type": "text",

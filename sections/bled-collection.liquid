@@ -138,7 +138,7 @@
                 <!-- Card Stock / Discount Badges -->
                 <div class="bf-product-card__badges">
                   {%- assign bf_soon = false -%}
-                  {%- if settings.zipups_soon and prod.handle contains 'zipup' -%}{%- assign bf_soon = true -%}{%- endif -%}
+                  {%- capture bf_open -%}{%- render 'bled-drop-open' -%}{%- endcapture -%}{%- assign bf_open = bf_open | strip -%}{%- if settings.zipups_soon and bf_open != 'yes' and prod.handle contains 'zipup' -%}{%- assign bf_soon = true -%}{%- endif -%}
                   {% if bf_soon %}
                   {% elsif is_coming_soon %}
                     <span class="bf-badge bf-badge--coming-soon">COMING SOON</span>

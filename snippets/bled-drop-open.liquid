@@ -1,0 +1,9 @@
+{%- comment -%}
+  Outputs "yes" once the drop date in Theme settings > Winter drop has passed.
+  An empty date never opens by itself.
+{%- endcomment -%}
+{%- if settings.drop_date != blank -%}
+  {%- assign bf_drop_ts = settings.drop_date | strip | date: '%s' | plus: 0 -%}
+  {%- assign bf_now_ts = 'now' | date: '%s' | plus: 0 -%}
+  {%- if bf_drop_ts > 0 and bf_now_ts >= bf_drop_ts -%}yes{%- endif -%}
+{%- endif -%}

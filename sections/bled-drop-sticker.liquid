@@ -46,7 +46,7 @@
               </a>
             {%- endif -%}
           {%- endfor -%}
-          <span class="wb-stk__stamp">{{ s.stamp }}</span>
+          {%- capture wb_open -%}{%- render 'bled-drop-open' -%}{%- endcapture -%}{%- assign wb_open = wb_open | strip -%}<span class="wb-stk__stamp" data-drop-at="{{ settings.drop_date | strip | escape }}" data-live="{{ s.stamp_live | escape }}">{% if wb_open == 'yes' %}{{ s.stamp_live }}{% else %}{{ s.stamp }}{% endif %}</span>
         </div>
 
         <div class="wb-stk__foot">
@@ -113,6 +113,13 @@
   if (!el) return;
   var key = 'wb-stk-' + el.dataset.key;
   try { if (sessionStorage.getItem(key)) return; } catch (e) {}
+  var stamp = el.querySelector('.wb-stk__stamp'), dropAt = stamp ? Date.parse(stamp.dataset.dropAt) : NaN;
+  function goLive() {
+    var left = dropAt - Date.now();
+    if (left <= 0) { if (stamp.dataset.live) stamp.textContent = stamp.dataset.live; }
+    else if (left > 0) setTimeout(goLive, Math.min(left, 30000));
+  }
+  goLive();
   var lastFocus, html = document.documentElement, prev = html.style.overflow;
 
   function remember() { try { sessionStorage.setItem(key, '1'); } catch (e) {} }
@@ -156,7 +163,8 @@
     { "type": "product", "id": "product_2", "label": "Second piece (burgundy)" },
     { "type": "text", "id": "tag", "label": "Tag", "default": "WINTER DROP" },
     { "type": "text", "id": "headline", "label": "Headline", "default": "2 ZIP-UPS" },
-    { "type": "text", "id": "stamp", "label": "Stamp", "default": "DROPPING IN A FEW DAYS", "info": "Change the tag, headline or this text and the sticker shows again for everyone, even if they peeled it off." },
+    { "type": "text", "id": "stamp", "label": "Stamp", "default": "TODAY 6PM", "info": "Change the tag, headline or this text and the sticker shows again for everyone, even if they peeled it off." },
+    { "type": "text", "id": "stamp_live", "label": "Stamp once the drop is open", "default": "OUT NOW", "info": "Replaces the stamp at the date and time in Theme settings > Winter drop." },
     { "type": "text", "id": "close_label", "label": "Close button", "default": "PEEL IT OFF, KEEP BROWSING" },
     { "type": "range", "id": "delay", "label": "Delay before it appears", "min": 0, "max": 3000, "step": 100, "unit": "ms", "default": 700 }
   ]
